@@ -67,36 +67,6 @@ The maps share consistent classification breaks across return periods (set from 
 
 An interactive ArcGIS Online map (Instant Apps, Interactive Legend template) showing population density across Central Indiana. Legend classes can be turned on and off to isolate density ranges. It is embedded live on the site's landing page and in the Maps section.
 
-## How the maps were made
-
-The general workflow is consistent across both projects:
-
-1. **Define the study area** in Hazus 7.0 at the county level. Hazus compiles a default building inventory from Census TIGER/Line boundaries, Oak Ridge National Laboratory building stock models, and American Community Survey demographics.
-
-2. **Configure the hazard scenario**. For hurricane work, the storm track is loaded from HURREVAC through the Hazus Create Scenario window. For flood work, depth grids for each return period are imported and assigned to their matching scenarios, with the Average Annualized Loss option enabled.
-
-3. **Run the analysis** with Hazus default parameters. Output layers cover hazard intensity, damage state counts, economic loss by occupancy class, debris, and other derived quantities.
-
-4. **Finalize cartography in ArcGIS Pro**. This is where most of the design judgment lives. Symbology uses manual interval classification (typically four to five classes) rather than automated breaks, so the legend is meaningful rather than statistically convenient. Where multiple maps need to be read against each other (return-period series, for example), the highest-magnitude scenario is symbolized first and its breakpoints applied to every lower scenario. Legend labels are cleaned to remove underscores and include units.
-
-5. **Layer in social context**. CDC SVI tract data is clipped to the study area and symbolized with manual classes that match the CDC reference scheme. FEMA NRI and CRCI values are collected manually from the FEMA web map for the relevant counties.
-
----
-
-## Cartographic principles
-
-A few decisions show up across every map in this portfolio:
-
-**One primary variable per map.** A map that tries to show three things shows none of them. Supporting context (roads, water, county boundaries) is kept light so the primary variable is unambiguous.
-
-**Classification is a content decision, not a default.** Automated breaks (Jenks, quantile, equal interval applied blindly) frequently produce legends that are statistically optimal but communicate nothing. Manual classification, applied consistently across a series, lets the reader compare scenarios directly.
-
-**Comparable series share legends.** When five return-period maps appear side by side, all five use the same breakpoints. The reader's eye does the comparison; the cartography stays out of the way.
-
-**Accessibility before flourish.** Color schemes work in grayscale and for the most common forms of color blindness. No three-color rainbow ramps. No pure red-on-green.
-
-**Numbers are auditable.** If a map shows $32.7M in economic loss, the Hazus tables that produced that number are documented in the project methodology. Numbers that cannot be traced do not appear on the maps.
-
 ---
 
 ## Repository structure
@@ -125,27 +95,9 @@ The map images are exported from ArcGIS Pro at 300 DPI and saved as JPEGs at qua
 
 ---
 
-## Limitations of the work
-
-Anyone using these maps to make a decision should know what they cannot tell you:
-
-**Hazus default inventory** comes from Census-derived building stock models. In counties with recent rapid growth (Hamilton County is a good example), the inventory may underrepresent new construction and therefore underestimate exposure. A field-validated local building inventory would produce more accurate loss estimates.
-
-**Hazus hurricane modeling considers wind only.** Storm surge, hurricane-induced flooding, and tornado damage are not captured in the loss totals shown for Hurricane Michael. Actual losses were higher than the wind-only model reports.
-
-**Hazus does not produce flood debris estimates.** The debris estimates in the Hurricane Michael analysis come from the wind module. Hamilton County flood debris must be projected from external sources.
-
-**Social vulnerability data is tract-level.** A census tract that contains both a wealthy neighborhood and a low-income mobile home park gets a single averaged SVI score. The averaging can mask pockets of high vulnerability inside otherwise resilient tracts. Block-group or block-level analysis is more granular when the data is available.
-
-**Return-period assumptions are stationary.** The AAL calculation assumes a 100-year flood today is the same as a 100-year flood thirty years from now. Climate non-stationarity and ongoing land-use change in the watershed make this assumption increasingly questionable.
-
-These limitations are worth stating up front because the alternative (presenting modeled numbers as ground truth) is what gives quantitative risk assessment a bad reputation. The maps are best read as defensible estimates under documented assumptions, not as predictions.
-
----
-
 ## About me
 
-I am a graduate student in Applied Data Science at Indiana University (M.S. expected May 2026) and a Data and Geospatial Engineering Intern at The POLIS Center at the IU Indianapolis Luddy School. My work sits at the intersection of geospatial analysis, hazard and risk modeling, and data engineering. Before graduate school I spent several years in fintech analytics, including fraud and risk work at Kraken and Wise Payments, which shaped how I think about defensibility and reproducibility in any analytical pipeline.
+I am a graduate student in Applied Data Science at Indiana University (M.S. expected May 2026) and a Data and Geospatial Engineering at The POLIS Center at the IU Indianapolis Luddy School. My work sits at the intersection of geospatial analysis, and data engineering. Before graduate school I spent several years in fintech analytics, including fraud and risk work at Kraken and Wise Payments, which shaped how I think about defensibility and reproducibility in any analytical pipeline.
 
 I am interested in geospatial collaborations, hazard and resilience work, and conversations about data infrastructure for public-interest analysis.
 
