@@ -63,6 +63,10 @@ The maps share consistent classification breaks across return periods (set from 
 
 ---
 
+### Population density for Central Indiana
+
+An interactive ArcGIS Online map (Instant Apps, Interactive Legend template) showing population density across Central Indiana. Legend classes can be turned on and off to isolate density ranges. It is embedded live on the site's landing page and in the Maps section.
+
 ## How the maps were made
 
 The general workflow is consistent across both projects:
@@ -101,6 +105,7 @@ A few decisions show up across every map in this portfolio:
 gis-portfolio/
 ├── index.html              # The portfolio site itself
 ├── images/                 # All map images and the profile photo
+│   ├── web/                # Compressed WebP copies (800px and 2000px) used by the site
 │   ├── economy.jpg         # Hurricane Michael economic loss (hero)
 │   ├── Flood_SVI.jpg       # Hamilton County flood + SVI (hero)
 │   ├── E10.jpg ... E500.jpg     # Hamilton economic loss by return period
