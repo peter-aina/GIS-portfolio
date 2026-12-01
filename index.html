@@ -3,379 +3,316 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GIS Portfolio</title>
+<title>Peter Aina · GIS portfolio</title>
+<meta name="description" content="Maps of hazard loss, social vulnerability and population by Peter Aina, geospatial data engineer in Indianapolis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
   :root {
+    /* Paper and navy ink, gold for the one thing that matters */
+    --paper: #f7f5f0;
+    --card: #ffffff;
+    --raised: #efede6;
     --navy: #1f2a44;
     --navy-deep: #141c30;
-    --slate: #475569;
-    --slate-light: #94a3b8;
-    --accent: #c99b3f;
-    --accent-deep: #a07d2f;
-    --bg: #f7f5f0;
-    --bg-card: #ffffff;
-    --bg-soft: #ecebe4;
-    --rule: #d6d2c7;
-    --ink: #1a1a1a;
+    --ink: #1f2a44;
+    --ink-2: #4a5263;
+    --ink-3: #6b7180;
+    --rule: rgba(31, 42, 68, 0.12);
+    --gold: #c99b3f;
+    --gold-ink: #85661f;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --radius: 4px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
   body {
     font-family: 'Inter Tight', -apple-system, sans-serif;
     color: var(--ink);
-    background: var(--bg);
+    background: var(--paper);
     line-height: 1.6;
     font-size: 16px;
+    -webkit-font-smoothing: antialiased;
   }
+
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; }
 
   /* ===== Nav ===== */
   nav.top-nav {
-    background: var(--bg);
-    border-bottom: 1px solid var(--rule);
-    padding: 18px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
     position: sticky;
     top: 0;
     z-index: 100;
+    height: 64px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
   }
-
   .nav-brand {
     font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 20px;
+    font-weight: 500;
+    font-size: 18px;
     color: var(--navy);
-    letter-spacing: -0.01em;
+    text-decoration: none;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
   }
-  .nav-brand .accent { color: var(--accent); }
-
+  .nav-brand .sub { font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 400; color: var(--ink-3); }
   .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a {
-    color: var(--slate);
+    color: var(--ink-2);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    transition: color 0.2s ease;
+    transition: color 150ms var(--ease);
   }
-  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-toggle { display: none; }
 
   /* ===== Hero ===== */
   .hero {
-    position: relative;
-    min-height: 520px;
-    background:
-      linear-gradient(135deg, rgba(20,28,48,0.85) 0%, rgba(31,42,68,0.65) 60%, rgba(201,155,63,0.35) 100%),
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 12px),
-      radial-gradient(circle at 20% 30%, #2a3a5a 0%, #141c30 70%);
-    color: white;
-    padding: 96px 48px 80px;
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(ellipse at 75% 60%, transparent 0, transparent 80px, rgba(201,155,63,0.08) 80px, rgba(201,155,63,0.08) 82px, transparent 82px, transparent 140px, rgba(201,155,63,0.06) 140px, rgba(201,155,63,0.06) 142px, transparent 142px, transparent 210px, rgba(201,155,63,0.05) 210px, rgba(201,155,63,0.05) 212px, transparent 212px),
-      radial-gradient(ellipse at 20% 80%, transparent 0, transparent 60px, rgba(255,255,255,0.04) 60px, rgba(255,255,255,0.04) 62px, transparent 62px, transparent 130px, rgba(255,255,255,0.03) 130px, rgba(255,255,255,0.03) 132px, transparent 132px);
-    pointer-events: none;
-  }
-
-  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
-
-  .hero-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 24px;
-  }
-
-  .hero h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: clamp(56px, 9vw, 112px);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    margin-bottom: 28px;
-  }
-  .hero h1 .italic { font-style: italic; color: var(--accent); font-weight: 400; }
-
-  .hero-tagline {
-    font-size: 19px;
-    color: rgba(255,255,255,0.78);
-    max-width: 620px;
-    line-height: 1.5;
-  }
-
-  .placeholder-text { color: rgba(201,155,63,0.85); }
-
-  /* ===== Section base ===== */
-  section.page {
-    padding: 96px 48px;
-    position: relative;
-    border-bottom: 1px solid var(--rule);
-  }
-  .container { max-width: 1100px; margin: 0 auto; }
-
-  .section-marker {
+    min-height: calc(100svh - 64px);
+    padding: 64px 32px;
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
   }
+  .hero-inner {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-kicker { color: var(--gold-ink); margin-bottom: 24px; }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+  .hero-tagline {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--ink-2);
+    max-width: 34rem;
+    margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 24px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+  }
+  .btn:hover { background: var(--navy-deep); }
+  .btn:active { transform: scale(0.98); }
+  .text-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .text-link:hover { color: var(--gold-ink); }
 
-  .section-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 0.2em;
+  /* Live map as a map sheet */
+  .sheet {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(20, 28, 48, 0.06);
+    overflow: hidden;
   }
+  .sheet iframe { display: block; width: 100%; height: 600px; border: 0; background: var(--raised); }
+
+  /* Signature: plate caption under every headline map */
+  .plate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-3);
+  }
+  .plate .id { color: var(--gold-ink); }
+  .plate a { color: var(--ink-2); text-underline-offset: 3px; white-space: nowrap; }
+  .plate a:hover { color: var(--navy); }
+
+  /* ===== Section base ===== */
+  section.page { padding: 96px 32px; border-bottom: 1px solid var(--rule); }
+  .container { max-width: 1120px; margin: 0 auto; }
+
+  .section-marker { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .section-num { color: var(--gold-ink); }
   .section-line { flex: 1; height: 1px; background: var(--rule); }
 
   .section-title {
     font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: 44px;
-    color: var(--navy);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.15;
     letter-spacing: -0.02em;
+    color: var(--navy);
     margin-bottom: 16px;
   }
-
   .section-intro {
     font-size: 18px;
-    color: var(--slate);
-    max-width: 720px;
-    margin-bottom: 56px;
-    line-height: 1.6;
+    line-height: 28px;
+    color: var(--ink-2);
+    max-width: 44rem;
+    margin-bottom: 48px;
   }
 
-  /* ===== Featured strip on landing ===== */
-  .featured-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 16px;
-  }
-
+  /* ===== Featured ===== */
+  .featured-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .featured-card {
-    background: var(--bg-card);
+    display: block;
+    background: var(--card);
     border: 1px solid var(--rule);
+    border-radius: var(--radius);
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
     text-decoration: none;
     color: inherit;
-    display: block;
+    transition: border-color 150ms var(--ease);
   }
-  .featured-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(20,28,48,0.12);
-  }
-
-  .featured-img-wrap {
-    aspect-ratio: 4/3;
-    overflow: hidden;
-    background: var(--bg-soft);
-  }
-  .featured-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .featured-body { padding: 20px 22px 24px; }
+  .featured-card:hover { border-color: rgba(31, 42, 68, 0.32); }
+  .featured-img-wrap { aspect-ratio: 4 / 3; background: var(--card); border-bottom: 1px solid var(--rule); }
+  .featured-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 16px; }
+  .featured-body { padding: 20px 24px 24px; }
+  .featured-meta { color: var(--ink-3); margin-bottom: 8px; }
   .featured-title {
     font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 19px;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.3;
     color: var(--navy);
     margin-bottom: 8px;
-    line-height: 1.25;
   }
-  .featured-caption { font-size: 14px; color: var(--slate); line-height: 1.5; }
+  .featured-caption { font-size: 14px; line-height: 20px; color: var(--ink-2); }
 
   /* ===== About ===== */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 64px;
-    align-items: start;
-  }
-
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: start; }
   .about-image {
-    aspect-ratio: 3/4;
-    background: var(--bg-soft);
+    aspect-ratio: 3 / 4;
+    background: var(--raised);
     border: 1px solid var(--rule);
+    border-radius: var(--radius);
     overflow: hidden;
   }
-
+  .about-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .about-body h3 {
     font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 24px;
+    font-weight: 500;
+    font-size: 22px;
     color: var(--navy);
-    margin: 32px 0 12px;
+    margin: 32px 0 8px;
   }
   .about-body h3:first-child { margin-top: 0; }
-  .about-body p { color: var(--slate); line-height: 1.7; font-size: 16px; }
-  .about-body ul { list-style: none; margin-top: 12px; }
-  .about-body ul li {
-    color: var(--slate);
-    line-height: 1.7;
-    padding-left: 24px;
-    position: relative;
-  }
-  .about-body ul li::before {
-    content: "↳";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
+  .about-body p { color: var(--ink-2); line-height: 1.7; }
+  .about-body ul { list-style: none; margin-top: 8px; }
+  .about-body ul li { color: var(--ink-2); line-height: 1.7; padding-left: 24px; position: relative; }
+  .about-body ul li::before { content: "↳"; position: absolute; left: 0; color: var(--gold-ink); }
 
-  .placeholder { color: var(--slate-light); font-style: italic; }
-
-  /* ===== Project entries ===== */
-  .project {
-    margin-bottom: 120px;
-  }
+  /* ===== Projects ===== */
+  .project { margin-bottom: 128px; }
   .project:last-child { margin-bottom: 0; }
-
-  .project-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--accent);
-    letter-spacing: 0.2em;
-    margin-bottom: 12px;
-  }
-
+  .project-eyebrow { color: var(--gold-ink); margin-bottom: 12px; }
   .project-title {
     font-family: 'Fraunces', serif;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 36px;
-    color: var(--navy);
     line-height: 1.15;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
+    color: var(--navy);
     margin-bottom: 32px;
+    max-width: 48rem;
   }
 
-  /* Hero map per project */
-  .hero-map {
-    width: 100%;
-    aspect-ratio: 16/9;
-    object-fit: cover;
-    border: 1px solid var(--rule);
-    display: block;
-    margin-bottom: 36px;
-    background: var(--bg-soft);
-  }
+  figure.hero-figure { margin-bottom: 40px; }
+  .hero-map-btn { display: block; width: 100%; border: 0; padding: 24px; background: var(--card); cursor: zoom-in; }
+  .hero-map-btn img { display: block; width: 100%; height: auto; max-height: 820px; object-fit: contain; }
+  .sheet.project-live iframe { height: 640px; }
 
-  /* Project metadata fields */
   .project-fields {
     display: grid;
     grid-template-columns: 200px 1fr;
-    gap: 0;
     border-top: 1px solid var(--rule);
-    margin-bottom: 56px;
+    margin-bottom: 48px;
   }
-  .field-label, .field-value {
-    padding: 18px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .field-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent-deep);
-    padding-right: 24px;
-  }
+  .field-label, .field-value { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .field-label { color: var(--ink-3); padding-right: 24px; padding-top: 19px; }
   .field-value { color: var(--ink); font-size: 15px; line-height: 1.65; }
-  .field-value.placeholder { color: var(--slate-light); font-style: italic; }
 
-  /* Sub-section heading inside a project */
-  .subsection {
-    margin-top: 64px;
-  }
+  .subsection { margin-top: 64px; }
   .subsection-header {
     display: flex;
     align-items: baseline;
-    gap: 16px;
-    margin-bottom: 28px;
+    gap: 12px;
+    margin-bottom: 12px;
     padding-bottom: 12px;
-    border-bottom: 2px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
   }
-  .subsection-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.2em;
-  }
-  .subsection-title {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 22px;
-    color: var(--navy);
-  }
-  .subsection-desc {
-    color: var(--slate);
-    font-size: 15px;
-    margin-bottom: 24px;
-    max-width: 720px;
-  }
+  .subsection-num { color: var(--gold-ink); }
+  .subsection-title { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; color: var(--navy); }
+  .subsection-desc { color: var(--ink-2); font-size: 15px; margin-bottom: 24px; max-width: 46rem; }
 
-  /* Image gallery grid */
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .gallery.cols-2 { grid-template-columns: repeat(2, 1fr); }
   .gallery.cols-4 { grid-template-columns: repeat(4, 1fr); }
   .gallery.cols-5 { grid-template-columns: repeat(5, 1fr); }
 
-  .gallery-item {
-    background: var(--bg-card);
-    border: 1px solid var(--rule);
-    overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    cursor: pointer;
+  .tile {
     display: flex;
     flex-direction: column;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 150ms var(--ease);
   }
-  .gallery-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(20,28,48,0.1);
-  }
-  .gallery-item img {
+  .tile:hover { border-color: rgba(31, 42, 68, 0.32); }
+  .tile img {
     width: 100%;
-    aspect-ratio: 4/3;
-    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    padding: 8px;
     display: block;
-    background: var(--bg-soft);
+    background: var(--card);
+    border-bottom: 1px solid var(--rule);
   }
-  .gallery-caption {
-    padding: 12px 14px 14px;
-    font-size: 13px;
-    color: var(--navy);
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  .gallery-caption .sub {
-    display: block;
-    color: var(--slate);
-    font-weight: 400;
-    font-size: 12px;
-    margin-top: 4px;
-  }
+  .gallery.portrait .tile img { aspect-ratio: 17 / 22; }
+  .tile-caption { padding: 12px 16px 16px; font-size: 14px; color: var(--navy); font-weight: 500; line-height: 20px; }
+  .tile-caption .sub { display: block; color: var(--ink-2); font-weight: 400; font-size: 13px; margin-top: 4px; font-variant-numeric: tabular-nums; }
 
   /* Lightbox */
   .lightbox {
@@ -386,147 +323,117 @@
     z-index: 1000;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 40px 40px 72px;
     cursor: zoom-out;
   }
   .lightbox.active { display: flex; }
-  .lightbox img {
-    max-width: 100%;
-    max-height: 90vh;
-    object-fit: contain;
-    border: 1px solid rgba(255,255,255,0.15);
-  }
+  .lightbox img { max-width: 100%; max-height: calc(100vh - 112px); object-fit: contain; background: #fff; }
   .lightbox-caption {
     position: absolute;
-    bottom: 20px;
+    bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
-    color: rgba(255,255,255,0.85);
-    font-family: 'Inter Tight', sans-serif;
+    color: rgba(255, 255, 255, 0.85);
     font-size: 14px;
-    letter-spacing: 0.05em;
   }
   .lightbox-close {
     position: absolute;
-    top: 24px;
-    right: 32px;
-    color: white;
-    font-size: 32px;
+    top: 16px;
+    right: 24px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #fff;
+    font: 500 14px 'Inter Tight', sans-serif;
     cursor: pointer;
-    background: none;
-    border: none;
-    font-family: 'Fraunces', serif;
   }
 
   /* ===== Workflow ===== */
-  .workflow-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 48px 64px;
-    margin-top: 24px;
-  }
-  .workflow-step {
-    border-top: 2px solid var(--accent);
-    padding-top: 24px;
-  }
-  .workflow-step-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 0.2em;
-    margin-bottom: 8px;
-  }
-  .workflow-step h3 {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 24px;
-    color: var(--navy);
-    margin-bottom: 14px;
-  }
-  .workflow-step p { color: var(--slate); line-height: 1.65; font-size: 15px; }
+  .workflow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 64px; }
+  .workflow-step { border-top: 1px solid var(--rule); padding-top: 24px; }
+  .workflow-step-num { color: var(--gold-ink); margin-bottom: 8px; }
+  .workflow-step h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; color: var(--navy); margin-bottom: 12px; }
+  .workflow-step p { color: var(--ink-2); line-height: 1.65; font-size: 15px; }
 
   /* ===== Contact ===== */
-  .contact {
-    background: var(--navy-deep);
-    color: white;
-    position: relative;
-    overflow: hidden;
-  }
-  .contact::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 80% 20%, rgba(201,155,63,0.18) 0%, transparent 50%),
-      radial-gradient(circle at 15% 90%, rgba(70,130,180,0.12) 0%, transparent 50%);
-    pointer-events: none;
-  }
-  .contact .container { position: relative; z-index: 1; }
-  .contact .section-num { color: var(--accent); }
-  .contact .section-line { background: rgba(255,255,255,0.15); }
-  .contact .section-title { color: white; font-size: clamp(48px, 6vw, 72px); }
-  .contact .section-title .italic { font-style: italic; color: var(--accent); font-weight: 400; }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-top: 56px;
-  }
+  .contact { background: var(--navy-deep); color: #fff; border-bottom: 0; }
+  .contact .section-num { color: var(--gold); }
+  .contact .section-line { background: rgba(255, 255, 255, 0.12); }
+  .contact .section-title { color: #fff; font-size: clamp(40px, 5vw, 56px); }
+  .contact .section-intro { color: rgba(255, 255, 255, 0.72); }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .contact-item {
-    border: 1px solid rgba(255,255,255,0.15);
-    padding: 28px 32px;
-    transition: all 0.3s ease;
-    cursor: pointer;
+    display: block;
+    padding: 24px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: #fff;
+    transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
   }
-  .contact-item:hover { border-color: var(--accent); background: rgba(201,155,63,0.05); }
-  .contact-item-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .contact-item-value {
-    font-family: 'Fraunces', serif;
-    font-size: 22px;
-    color: white;
-    font-weight: 500;
-  }
-  .contact-item-value.placeholder {
-    color: rgba(255,255,255,0.5);
-    font-style: italic;
-    font-weight: 400;
-  }
+  a.contact-item:hover { border-color: rgba(201, 155, 63, 0.6); background: rgba(255, 255, 255, 0.03); }
+  .contact-item-label { color: var(--gold); margin-bottom: 8px; }
+  .contact-item-value { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; overflow-wrap: anywhere; }
 
   footer {
     background: var(--navy-deep);
-    color: rgba(255,255,255,0.4);
-    padding: 32px 48px;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 24px 32px;
     text-align: center;
-    font-size: 13px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.1em;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   /* ===== Responsive ===== */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .sheet iframe { height: 520px; }
+  }
   @media (max-width: 860px) {
-    nav.top-nav { flex-direction: column; gap: 12px; padding: 16px 24px; }
-    .nav-links { gap: 18px; flex-wrap: wrap; justify-content: center; }
-    .hero { padding: 64px 24px 56px; }
+    nav.top-nav { padding: 0 24px; }
+    .nav-brand .sub { display: none; }
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--card);
+      font: 500 14px 'Inter Tight', sans-serif;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 24px 16px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 8px 0; }
+    .hero { padding: 48px 24px 64px; min-height: 0; }
     section.page { padding: 64px 24px; }
-    .featured-grid { grid-template-columns: 1fr; }
-    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .featured-grid, .about-grid, .workflow-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-grid { gap: 32px; }
+    .about-image { max-width: 320px; }
     .project-fields { grid-template-columns: 1fr; }
     .field-label { padding-bottom: 4px; border-bottom: none; }
-    .field-value { padding-top: 0; padding-bottom: 18px; }
-    .workflow-grid { grid-template-columns: 1fr; gap: 32px; }
-    .contact-grid { grid-template-columns: 1fr; }
+    .field-value { padding-top: 0; padding-bottom: 16px; }
+    .workflow-grid { gap: 32px; }
     .project-title { font-size: 28px; }
-    .section-title { font-size: 34px; }
+    .section-title { font-size: 32px; }
     .gallery, .gallery.cols-2, .gallery.cols-4, .gallery.cols-5 { grid-template-columns: repeat(2, 1fr); }
+    .hero-map-btn { padding: 12px; }
+    .sheet.project-live iframe { height: 520px; }
+    .plate { flex-direction: column; align-items: flex-start; gap: 4px; }
   }
 </style>
 </head>
@@ -534,8 +441,9 @@
 
 <!-- ============ NAV ============ -->
 <nav class="top-nav">
-  <div class="nav-brand">GIS<span class="accent">.</span>Portfolio</div>
-  <ul class="nav-links">
+  <a class="nav-brand" href="#home">Peter Aina <span class="sub">GIS portfolio</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#home">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#maps">Maps</a></li>
@@ -547,46 +455,58 @@
 <!-- ============ HERO ============ -->
 <header id="home" class="hero">
   <div class="hero-inner">
-    <div class="hero-eyebrow">Portfolio · GIS &amp; Spatial Analysis</div>
-    <h1>GIS<br/><span class="italic">Portfolio</span></h1>
-    <p class="hero-tagline">
-      <span class>Peter Aina</span>'s Geospatial work in risk modeling, public-health geography, and reproducible spatial pipelines.
-    </p>
+    <div class="hero-text">
+      <p class="hero-kicker mono">Geospatial data engineer · Indianapolis</p>
+      <h1>Mapping hazard risk and the people it reaches</h1>
+      <p class="hero-tagline">
+        I'm Peter Aina. I turn public data from the Census, CDC and FEMA into maps of hurricane and flood loss, social vulnerability and population, built with Hazus, ArcGIS Pro and Python.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#maps">See the projects</a>
+        <a class="text-link" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <figure class="sheet">
+      <iframe
+        src="https://iu.maps.arcgis.com/apps/instant/interactivelegend/index.html?appid=46f362853b1f413392ad7b17eabb2273"
+        title="Interactive map of population density in Central Indiana"
+        allowfullscreen></iframe>
+      <figcaption class="plate mono">
+        <span><span class="id">Plate 3.0</span> · Population density, Central Indiana · Live map</span>
+        <a href="https://iu.maps.arcgis.com/apps/instant/interactivelegend/index.html?appid=46f362853b1f413392ad7b17eabb2273" target="_blank" rel="noopener">Open full screen</a>
+      </figcaption>
+    </figure>
   </div>
 </header>
 
 <!-- ============ FEATURED ============ -->
-<section class="page" style="padding-top: 80px;">
+<section class="page">
   <div class="container">
     <div class="section-marker">
-      <span class="section-num">SECTION 01</span>
+      <span class="section-num mono">01</span>
       <span class="section-line"></span>
     </div>
     <h2 class="section-title">Featured work</h2>
     <p class="section-intro">
-      Multi-hazard risk projects. Scroll to the Maps section for the full set.
+      Two Hazus 7.0 risk assessments, each traced from hazard inputs to loss and social vulnerability. Every map is in Maps and projects below.
     </p>
 
     <div class="featured-grid">
       <a class="featured-card" href="#project-michael">
-        <div class="featured-img-wrap"><img src="images/economy.jpg" alt="Hurricane Michael economic loss"></div>
+        <div class="featured-img-wrap"><img src="images/web/economy-800.webp" alt="Hurricane Michael economic loss by census tract" loading="lazy"></div>
         <div class="featured-body">
-          <div class="featured-title">Hurricane Michael, FL Panhandle</div>
-          <div class="featured-caption">Hazus 7.0 hurricane damage, loss, debris, and return-period analysis across three Panhandle counties.</div>
+          <div class="featured-meta mono">Project 01 · Hazus hurricane</div>
+          <div class="featured-title">Hurricane Michael, Florida Panhandle</div>
+          <div class="featured-caption">Damage, loss and debris across Gadsden, Leon and Wakulla counties, read against social vulnerability</div>
         </div>
       </a>
       <a class="featured-card" href="#project-hamilton">
-        <div class="featured-img-wrap"><img src="images/Flood_SVI.jpg" alt="Hamilton County flood and social vulnerability"></div>
+        <div class="featured-img-wrap"><img src="images/web/Flood_SVI-800.webp" alt="Hamilton County flood risk and social vulnerability" loading="lazy"></div>
         <div class="featured-body">
-          <div class="featured-title">Hamilton County Flood Risk</div>
-          <div class="featured-caption">Riverine flood loss and social vulnerability assessment for Central Indiana.</div>
-        </div>
-      </a>
-      <a class="featured-card" href="#workflow">
-        <div class="featured-img-wrap"><img src="images/AAL.jpg" alt="Average annualized loss"></div>
-        <div class="featured-body">
-          <div class="featured-title">Methods &amp; workflow</div>
-          <div class="featured-caption">How these maps move from raw Hazus and Census data to finished cartography.</div>
+          <div class="featured-meta mono">Project 02 · Hazus flood</div>
+          <div class="featured-title">Hamilton County flood risk, Central Indiana</div>
+          <div class="featured-caption">Riverine flood loss across five return periods along the White River corridor</div>
         </div>
       </a>
     </div>
@@ -597,17 +517,17 @@
 <section id="about" class="page">
   <div class="container">
     <div class="section-marker">
-      <span class="section-num">SECTION 02</span>
+      <span class="section-num mono">02</span>
       <span class="section-line"></span>
     </div>
     <h2 class="section-title">About</h2>
 
     <div class="about-grid">
-      <div class="about-image"><img src="images/profile_photo.png" alt="Peter Aina" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
+      <div class="about-image"><img src="images/web/profile_photo-800.webp" alt="Peter Aina" loading="lazy"></div>
       <div class="about-body">
         <h3>Who I am</h3>
         <p>
-          </span>Peter Aina </span> is a </span>Geospatial Data Engineer/Analyst </span> focused on the intersection of geospatial analysis, risk modeling, and data engineering. I build maps that turn complex public-data sources, including Census, CDC, FEMA, and CMS, into clear answers for decision-makers.
+          Peter Aina is a geospatial data engineer and analyst focused on the intersection of geospatial analysis, risk modeling, and data engineering. I build maps that turn complex public-data sources, including Census, CDC, FEMA, and CMS, into clear answers for decision-makers.
         </p>
 
         <h3>What I work on</h3>
@@ -618,250 +538,216 @@
         </ul>
 
         <h3>Tools</h3>
-        <p>ArcGIS Pro · Hazus 7.0 / Hazus Pro · QGIS · Python (arcpy, pandas, geopandas) · SQL Server · Git</p>
+        <p>ArcGIS Pro · ArcGIS Online · Hazus 7.0 / Hazus Pro · QGIS · Python (arcpy, pandas, geopandas) · SQL Server · Git</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ MAPS ============ -->
-<section id="maps" class="page" style="background: var(--bg-soft);">
+<section id="maps" class="page" style="background: var(--raised);">
   <div class="container">
     <div class="section-marker">
-      <span class="section-num">SECTION 03</span>
+      <span class="section-num mono">03</span>
       <span class="section-line"></span>
     </div>
-    <h2 class="section-title">Maps &amp; projects</h2>
+    <h2 class="section-title">Maps and projects</h2>
     <p class="section-intro">
-      Each project leads with a headline map, followed by the supporting cartography organized by theme. Click any thumbnail to view it full-size.
+      Each project leads with a headline map, followed by the supporting cartography organized by theme. Select any map to view it full size.
     </p>
 
     <!-- ===== PROJECT 1: HURRICANE MICHAEL ===== -->
-    <div class="project" id="project-michael">
-      <div class="project-eyebrow">PROJECT 01 / HAZUS · HURRICANE</div>
-      <h3 class="project-title">Hurricane Michael: Damage and Loss Assessment, Florida Panhandle</h3>
+    <article class="project" id="project-michael">
+      <div class="project-eyebrow mono">Project 01 · Hazus hurricane</div>
+      <h3 class="project-title">Hurricane Michael: damage and loss assessment, Florida Panhandle</h3>
 
-      <img class="hero-map" src="images/economy.jpg" alt="Hurricane Michael economic loss across the Florida Panhandle" data-caption="Total economic loss, Hurricane Michael, FL Panhandle">
+      <figure class="sheet hero-figure">
+        <button class="hero-map-btn" data-full="images/web/economy-2000.webp" data-caption="Total economic loss, Hurricane Michael, Florida Panhandle">
+          <img src="images/web/economy-2000.webp" alt="Hurricane Michael economic loss across the Florida Panhandle" loading="lazy">
+        </button>
+        <figcaption class="plate mono"><span><span class="id">Plate 1.0</span> · Total economic loss · Census tract · Hazus 7.0</span></figcaption>
+      </figure>
 
       <div class="project-fields">
-        <div class="field-label">Region</div>
+        <div class="field-label mono">Region</div>
         <div class="field-value">Gadsden, Leon, and Wakulla counties, Florida Panhandle. Census tract level. 1,967 sq mi, population 381,645.</div>
 
-        <div class="field-label">Event</div>
+        <div class="field-label mono">Event</div>
         <div class="field-value">Hurricane Michael, October 10, 2018. Category 5 landfall near Mexico Beach with maximum sustained winds of 161 mph and minimum pressure of 919 mb.</div>
 
-        <div class="field-label">Software</div>
+        <div class="field-label mono">Software</div>
         <div class="field-value">Hazus 7.0 · HURREVAC · ArcGIS Pro · QGIS · USGS 3DEP · Census TIGER/Line</div>
 
-        <div class="field-label">Question</div>
+        <div class="field-label mono">Question</div>
         <div class="field-value">How was building damage and economic loss distributed across the three Panhandle counties most affected by Hurricane Michael, how much debris was generated, and how does the spatial pattern of physical loss overlap with social vulnerability and community resilience?</div>
 
-        <div class="field-label">Data sources</div>
+        <div class="field-label mono">Data sources</div>
         <div class="field-value">Hazus 7.0 default hurricane scenario outputs for wind speed, peak gust, debris, damage, and loss. HURREVAC storm track for Hurricane Michael. CDC Social Vulnerability Index (2018). FEMA National Risk Index and Community Resilience Challenges Index. USGS 3DEP digital elevation model. Census TIGER/Line boundaries and roads.</div>
 
-        <div class="field-label">Method</div>
+        <div class="field-label mono">Method</div>
         <div class="field-value">Defined the study area in Hazus 7.0 at the county level for Gadsden, Leon, and Wakulla. Loaded the Hurricane Michael advisory track from HURREVAC through the Hazus Create Scenario window and ran the analysis with default parameters. Symbolized MaxSustained, PeakGust, debris, damage, and loss outputs in ArcGIS Pro using manual interval classification with four classes. Clipped CDC SVI 2018 census tracts to the three study counties and mapped RPL_THEMES with five manual classes to match the CDC reference scheme.</div>
 
-        <div class="field-label">Key finding</div>
+        <div class="field-label mono">Key finding</div>
         <div class="field-value">Total predicted economic loss across the three counties exceeded $32.7 million, with Gadsden County alone accounting for $18.2 million (56% of total loss) despite representing only 11.7% of the area's population, and residential buildings absorbed over 90% of all economic damage.</div>
       </div>
 
-      <!-- Sub-section 1.1: Hazard Inputs -->
       <div class="subsection">
         <div class="subsection-header">
-          <span class="subsection-num">1.1</span>
+          <span class="subsection-num mono">1.1</span>
           <span class="subsection-title">Hazard inputs</span>
         </div>
         <p class="subsection-desc">Wind field, peak gust, terrain context, and storm track. The physical hazard the loss model is built on. Maximum sustained wind reached 73 mph and peak gust 94 mph near Chattahoochee in Gadsden County, the closest point to the storm track.</p>
         <div class="gallery cols-4">
-          <div class="gallery-item" onclick="openLightbox('images/WindSpeed1.jpg', 'Maximum sustained wind speed')">
-            <img src="images/WindSpeed1.jpg" alt="Maximum sustained wind speed">
-            <div class="gallery-caption">Wind speed<span class="sub">Max sustained, up to 73 mph</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/PeakGust3.jpg', 'Peak 3-second gust')">
-            <img src="images/PeakGust3.jpg" alt="Peak 3-second gust">
-            <div class="gallery-caption">Peak gust<span class="sub">3-second peak, up to 94 mph</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/ST4_1.jpg', 'Storm track')">
-            <img src="images/ST4_1.jpg" alt="Storm track">
-            <div class="gallery-caption">Storm track<span class="sub">Hurricane Michael path</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/Terrain.jpg', 'Terrain context')">
-            <img src="images/Terrain.jpg" alt="Terrain">
-            <div class="gallery-caption">Terrain<span class="sub">USGS 3DEP, study area context</span></div>
-          </div>
+          <button class="tile" data-full="images/web/WindSpeed1-2000.webp" data-caption="Maximum sustained wind speed"><img src="images/web/WindSpeed1-800.webp" alt="Maximum sustained wind speed" loading="lazy"><span class="tile-caption">Wind speed<span class="sub">Max sustained, up to 73 mph</span></span></button>
+          <button class="tile" data-full="images/web/PeakGust3-2000.webp" data-caption="Peak 3-second gust"><img src="images/web/PeakGust3-800.webp" alt="Peak 3-second gust" loading="lazy"><span class="tile-caption">Peak gust<span class="sub">3-second peak, up to 94 mph</span></span></button>
+          <button class="tile" data-full="images/web/ST4_1-2000.webp" data-caption="Storm track"><img src="images/web/ST4_1-800.webp" alt="Storm track" loading="lazy"><span class="tile-caption">Storm track<span class="sub">Hurricane Michael path</span></span></button>
+          <button class="tile" data-full="images/web/Terrain-2000.webp" data-caption="Terrain context"><img src="images/web/Terrain-800.webp" alt="Terrain" loading="lazy"><span class="tile-caption">Terrain<span class="sub">USGS 3DEP, study area context</span></span></button>
         </div>
       </div>
 
-      <!-- Sub-section 1.2: Damage & Loss Summary -->
       <div class="subsection">
         <div class="subsection-header">
-          <span class="subsection-num">1.2</span>
+          <span class="subsection-num mono">1.2</span>
           <span class="subsection-title">Damage and economic loss</span>
         </div>
         <p class="subsection-desc">Approximately 287 buildings were affected across the three-county study area, with Gadsden County accounting for over 64%. Residential structures absorbed more than 90% of total economic damage.</p>
         <div class="gallery cols-2">
-          <div class="gallery-item" onclick="openLightbox('images/damaged.jpg', 'Damaged buildings')">
-            <img src="images/damaged.jpg" alt="Damaged buildings">
-            <div class="gallery-caption">Damaged buildings<span class="sub">Count of any damage, by census tract</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/economy.jpg', 'Total economic loss')">
-            <img src="images/economy.jpg" alt="Total economic loss">
-            <div class="gallery-caption">Total economic loss<span class="sub">$32.7M across three counties</span></div>
-          </div>
+          <button class="tile" data-full="images/web/damaged-2000.webp" data-caption="Damaged buildings"><img src="images/web/damaged-800.webp" alt="Damaged buildings" loading="lazy"><span class="tile-caption">Damaged buildings<span class="sub">Count of any damage, by census tract</span></span></button>
+          <button class="tile" data-full="images/web/economy-2000.webp" data-caption="Total economic loss"><img src="images/web/economy-800.webp" alt="Total economic loss" loading="lazy"><span class="tile-caption">Total economic loss<span class="sub">$32.7M across three counties</span></span></button>
         </div>
       </div>
 
-      <!-- Sub-section 1.3: Debris & Utilities -->
       <div class="subsection">
         <div class="subsection-header">
-          <span class="subsection-num">1.3</span>
+          <span class="subsection-num mono">1.3</span>
           <span class="subsection-title">Debris and utility impact</span>
         </div>
         <p class="subsection-desc">Hurricane Michael generated approximately 196,445 tons of debris across the study area. Tree debris accounted for over 99% of the total, with Gadsden County producing 130,932 tons alone.</p>
         <div class="gallery cols-4">
-          <div class="gallery-item" onclick="openLightbox('images/Building_debris.jpg', 'Building debris')">
-            <img src="images/Building_debris.jpg" alt="Building debris">
-            <div class="gallery-caption">Building debris<span class="sub">746 tons total</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/Tree_debris.jpg', 'Tree debris')">
-            <img src="images/Tree_debris.jpg" alt="Tree debris">
-            <div class="gallery-caption">Tree debris<span class="sub">195,699 tons total</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/Combined_debris.jpg', 'Combined debris')">
-            <img src="images/Combined_debris.jpg" alt="Combined debris">
-            <div class="gallery-caption">Combined debris<span class="sub">196,445 tons total</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/Utility.jpg', 'Utility impact')">
-            <img src="images/Utility.jpg" alt="Utility impact">
-            <div class="gallery-caption">Utility infrastructure<span class="sub">Power plants and exposure</span></div>
-          </div>
+          <button class="tile" data-full="images/web/Building_debris-2000.webp" data-caption="Building debris"><img src="images/web/Building_debris-800.webp" alt="Building debris" loading="lazy"><span class="tile-caption">Building debris<span class="sub">746 tons total</span></span></button>
+          <button class="tile" data-full="images/web/Tree_debris-2000.webp" data-caption="Tree debris"><img src="images/web/Tree_debris-800.webp" alt="Tree debris" loading="lazy"><span class="tile-caption">Tree debris<span class="sub">195,699 tons total</span></span></button>
+          <button class="tile" data-full="images/web/Combined_debris-2000.webp" data-caption="Combined debris"><img src="images/web/Combined_debris-800.webp" alt="Combined debris" loading="lazy"><span class="tile-caption">Combined debris<span class="sub">196,445 tons total</span></span></button>
+          <button class="tile" data-full="images/web/Utility-2000.webp" data-caption="Utility impact"><img src="images/web/Utility-800.webp" alt="Utility impact" loading="lazy"><span class="tile-caption">Utility infrastructure<span class="sub">Power plants and exposure</span></span></button>
         </div>
       </div>
-    </div>
+    </article>
 
     <!-- ===== PROJECT 2: HAMILTON COUNTY FLOOD ===== -->
-    <div class="project" id="project-hamilton">
-      <div class="project-eyebrow">PROJECT 02 / HAZUS · FLOOD</div>
-      <h3 class="project-title">Hamilton County Flood Risk, Central Indiana</h3>
+    <article class="project" id="project-hamilton">
+      <div class="project-eyebrow mono">Project 02 · Hazus flood</div>
+      <h3 class="project-title">Hamilton County flood risk, Central Indiana</h3>
 
-      <img class="hero-map" src="images/Flood_SVI.jpg" alt="Hamilton County flood risk and social vulnerability" data-caption="Flood risk and social vulnerability, Hamilton County, IN">
+      <figure class="sheet hero-figure">
+        <button class="hero-map-btn" data-full="images/web/Flood_SVI-2000.webp" data-caption="Flood risk and social vulnerability, Hamilton County, IN">
+          <img src="images/web/Flood_SVI-2000.webp" alt="Hamilton County flood risk and social vulnerability" loading="lazy">
+        </button>
+        <figcaption class="plate mono"><span><span class="id">Plate 2.0</span> · Flood risk and social vulnerability · Census tract · Hazus 7.0</span></figcaption>
+      </figure>
 
       <div class="project-fields">
-        <div class="field-label">Region</div>
+        <div class="field-label mono">Region</div>
         <div class="field-value">Hamilton County, Indiana. Census tract level. 402 sq mi, population 387,036. Located in the Upper White River Watershed, directly north of Indianapolis.</div>
 
-        <div class="field-label">Scenarios</div>
+        <div class="field-label mono">Scenarios</div>
         <div class="field-value">Five riverine flood return periods (10, 25, 50, 100, and 500-year) plus Average Annualized Loss (AAL).</div>
 
-        <div class="field-label">Software</div>
+        <div class="field-label mono">Software</div>
         <div class="field-value">Hazus 7.0 · ArcGIS Pro · QGIS · USGS 3DEP · Census TIGER/Line · USGS NHD</div>
 
-        <div class="field-label">Question</div>
+        <div class="field-label mono">Question</div>
         <div class="field-value">How does expected flood damage and economic loss in Hamilton County scale across five return periods (10, 25, 50, 100, and 500-year), and how does the spatial pattern of risk overlap with socially vulnerable populations along the White River corridor?</div>
 
-        <div class="field-label">Data sources</div>
+        <div class="field-label mono">Data sources</div>
         <div class="field-value">Hazus 7.0 with five course-provided flood depth grids (RPD10, RPD25, RPD50, RPD100, RPD500). CDC Social Vulnerability Index (2022). FEMA Resilience Analysis and Planning Tool (RAPT) and National Risk Index. USGS 3DEP digital elevation model. USGS National Hydrography Dataset. Census TIGER/Line boundaries and roads.</div>
 
-        <div class="field-label">Method</div>
+        <div class="field-label mono">Method</div>
         <div class="field-value">Defined the study area in Hazus 7.0 for Hamilton County (FIPS 18057). Imported the five depth grids in the Create Flood Scenario window and assigned each to its matching return period, with the Average Annualized Loss option enabled. Symbolized the 500-year scenario first to set consistent classification breakpoints, then applied that same legend to all lower return periods so the maps could be read against one another. Clipped the CDC SVI 2022 census tracts to Hamilton County (FIPS 18057) and mapped RPL_THEMES with four manual classes.</div>
 
-        <div class="field-label">Key finding</div>
+        <div class="field-label mono">Key finding</div>
         <div class="field-value">Total economic loss scales from $163.11 million in the 10-year scenario to $343.74 million in the 500-year scenario, with an Average Annualized Loss of $20.45 million concentrated along the White River corridor through Noblesville, Carmel, and Fishers.</div>
       </div>
 
-      <!-- Sub-section 2.1: Terrain & Transportation Context -->
       <div class="subsection">
         <div class="subsection-header">
-          <span class="subsection-num">2.1</span>
+          <span class="subsection-num mono">2.1</span>
           <span class="subsection-title">Terrain, transportation, and social vulnerability</span>
         </div>
         <p class="subsection-desc">Elevation context, transportation and utility infrastructure, and the CDC Social Vulnerability Index that frames the risk story. Hamilton County's overall SVI of 0.032 is one of the lowest in Indiana, but a few tracts in Hortonville and Westfield show notably higher vulnerability.</p>
-        <div class="gallery">
-          <div class="gallery-item" onclick="openLightbox('images/Elevation_hamiliton.jpg', 'Elevation and terrain')">
-            <img src="images/Elevation_hamiliton.jpg" alt="Elevation">
-            <div class="gallery-caption">Elevation<span class="sub">USGS 3DEP, up to 980 ft</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/Ham_Road.jpg', 'Transportation and utility infrastructure')">
-            <img src="images/Ham_Road.jpg" alt="Transportation and utility infrastructure">
-            <div class="gallery-caption">Transportation and utility<span class="sub">Roads, rail, airports, power</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/SVI_Full_Flood.jpg', 'CDC Social Vulnerability Index')">
-            <img src="images/SVI_Full_Flood.jpg" alt="CDC Social Vulnerability Index">
-            <div class="gallery-caption">Social vulnerability<span class="sub">CDC SVI 2022 by census tract</span></div>
-          </div>
+        <div class="gallery portrait">
+          <button class="tile" data-full="images/web/Elevation_hamiliton-2000.webp" data-caption="Elevation and terrain"><img src="images/web/Elevation_hamiliton-800.webp" alt="Elevation" loading="lazy"><span class="tile-caption">Elevation<span class="sub">USGS 3DEP, up to 980 ft</span></span></button>
+          <button class="tile" data-full="images/web/Ham_Road-2000.webp" data-caption="Transportation and utility infrastructure"><img src="images/web/Ham_Road-800.webp" alt="Transportation and utility infrastructure" loading="lazy"><span class="tile-caption">Transportation and utility<span class="sub">Roads, rail, airports, power</span></span></button>
+          <button class="tile" data-full="images/web/SVI_Full_Flood-2000.webp" data-caption="CDC Social Vulnerability Index"><img src="images/web/SVI_Full_Flood-800.webp" alt="CDC Social Vulnerability Index" loading="lazy"><span class="tile-caption">Social vulnerability<span class="sub">CDC SVI 2022 by census tract</span></span></button>
         </div>
       </div>
 
-      <!-- Sub-section 2.2: Substantially damaged buildings by return period -->
       <div class="subsection">
         <div class="subsection-header">
-          <span class="subsection-num">2.2</span>
+          <span class="subsection-num mono">2.2</span>
           <span class="subsection-title">Substantially damaged buildings by return period</span>
         </div>
         <p class="subsection-desc">FEMA defines substantial damage as repair cost equal to or exceeding 50% of pre-damage market value. The count climbs from 4 buildings in the 10-year scenario to 20 in the 500-year scenario, concentrated along the White River corridor near Noblesville and along Fall Creek.</p>
-        <div class="gallery cols-5">
-          <div class="gallery-item" onclick="openLightbox('images/B10.jpg', '10-year substantially damaged buildings')">
-            <img src="images/B10.jpg" alt="10-year substantially damaged buildings">
-            <div class="gallery-caption">10-year<span class="sub">4 buildings</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/B25.jpg', '25-year substantially damaged buildings')">
-            <img src="images/B25.jpg" alt="25-year substantially damaged buildings">
-            <div class="gallery-caption">25-year<span class="sub">5 buildings</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/B50.jpg', '50-year substantially damaged buildings')">
-            <img src="images/B50.jpg" alt="50-year substantially damaged buildings">
-            <div class="gallery-caption">50-year<span class="sub">11 buildings</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/B100.jpg', '100-year substantially damaged buildings')">
-            <img src="images/B100.jpg" alt="100-year substantially damaged buildings">
-            <div class="gallery-caption">100-year<span class="sub">14 buildings</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/B500.jpg', '500-year substantially damaged buildings')">
-            <img src="images/B500.jpg" alt="500-year substantially damaged buildings">
-            <div class="gallery-caption">500-year<span class="sub">20 buildings</span></div>
-          </div>
+        <div class="gallery cols-5 portrait">
+          <button class="tile" data-full="images/web/B10-2000.webp" data-caption="10-year substantially damaged buildings"><img src="images/web/B10-800.webp" alt="10-year substantially damaged buildings" loading="lazy"><span class="tile-caption">10-year<span class="sub">4 buildings</span></span></button>
+          <button class="tile" data-full="images/web/B25-2000.webp" data-caption="25-year substantially damaged buildings"><img src="images/web/B25-800.webp" alt="25-year substantially damaged buildings" loading="lazy"><span class="tile-caption">25-year<span class="sub">5 buildings</span></span></button>
+          <button class="tile" data-full="images/web/B50-2000.webp" data-caption="50-year substantially damaged buildings"><img src="images/web/B50-800.webp" alt="50-year substantially damaged buildings" loading="lazy"><span class="tile-caption">50-year<span class="sub">11 buildings</span></span></button>
+          <button class="tile" data-full="images/web/B100-2000.webp" data-caption="100-year substantially damaged buildings"><img src="images/web/B100-800.webp" alt="100-year substantially damaged buildings" loading="lazy"><span class="tile-caption">100-year<span class="sub">14 buildings</span></span></button>
+          <button class="tile" data-full="images/web/B500-2000.webp" data-caption="500-year substantially damaged buildings"><img src="images/web/B500-800.webp" alt="500-year substantially damaged buildings" loading="lazy"><span class="tile-caption">500-year<span class="sub">20 buildings</span></span></button>
         </div>
       </div>
 
-      <!-- Sub-section 2.3: Economic loss by return period -->
       <div class="subsection">
         <div class="subsection-header">
-          <span class="subsection-num">2.3</span>
+          <span class="subsection-num mono">2.3</span>
           <span class="subsection-title">Total economic loss by return period</span>
         </div>
         <p class="subsection-desc">Economic loss across all five return periods, plus the Average Annualized Loss summary. All maps share the same classification breaks so they can be read directly against each other. AAL of $20.45 million represents the county's long-term expected yearly cost expressed as a single figure.</p>
-        <div class="gallery cols-5" style="margin-bottom: 20px;">
-          <div class="gallery-item" onclick="openLightbox('images/AAL.jpg', 'Average Annualized Loss')">
-            <img src="images/AAL.jpg" alt="Average Annualized Loss">
-            <div class="gallery-caption">AAL<span class="sub">$20.45M per year</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/E10.jpg', '10-year economic loss')">
-            <img src="images/E10.jpg" alt="10-year economic loss">
-            <div class="gallery-caption">10-year<span class="sub">$163.11M</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/E25.jpg', '25-year economic loss')">
-            <img src="images/E25.jpg" alt="25-year economic loss">
-            <div class="gallery-caption">25-year<span class="sub">$198.02M</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/E50.jpg', '50-year economic loss')">
-            <img src="images/E50.jpg" alt="50-year economic loss">
-            <div class="gallery-caption">50-year<span class="sub">$232.56M</span></div>
-          </div>
-          <div class="gallery-item" onclick="openLightbox('images/E100.jpg', '100-year economic loss')">
-            <img src="images/E100.jpg" alt="100-year economic loss">
-            <div class="gallery-caption">100-year<span class="sub">$282.14M</span></div>
-          </div>
-        </div>
-        <div class="gallery cols-5">
-          <div class="gallery-item" onclick="openLightbox('images/E500.jpg', '500-year economic loss')">
-            <img src="images/E500.jpg" alt="500-year economic loss">
-            <div class="gallery-caption">500-year<span class="sub">$343.74M</span></div>
-          </div>
+        <div class="gallery portrait">
+          <button class="tile" data-full="images/web/AAL-2000.webp" data-caption="Average Annualized Loss"><img src="images/web/AAL-800.webp" alt="Average Annualized Loss" loading="lazy"><span class="tile-caption">Average Annualized Loss<span class="sub">$20.45M per year</span></span></button>
+          <button class="tile" data-full="images/web/E10-2000.webp" data-caption="10-year economic loss"><img src="images/web/E10-800.webp" alt="10-year economic loss" loading="lazy"><span class="tile-caption">10-year<span class="sub">$163.11M</span></span></button>
+          <button class="tile" data-full="images/web/E25-2000.webp" data-caption="25-year economic loss"><img src="images/web/E25-800.webp" alt="25-year economic loss" loading="lazy"><span class="tile-caption">25-year<span class="sub">$198.02M</span></span></button>
+          <button class="tile" data-full="images/web/E50-2000.webp" data-caption="50-year economic loss"><img src="images/web/E50-800.webp" alt="50-year economic loss" loading="lazy"><span class="tile-caption">50-year<span class="sub">$232.56M</span></span></button>
+          <button class="tile" data-full="images/web/E100-2000.webp" data-caption="100-year economic loss"><img src="images/web/E100-800.webp" alt="100-year economic loss" loading="lazy"><span class="tile-caption">100-year<span class="sub">$282.14M</span></span></button>
+          <button class="tile" data-full="images/web/E500-2000.webp" data-caption="500-year economic loss"><img src="images/web/E500-800.webp" alt="500-year economic loss" loading="lazy"><span class="tile-caption">500-year<span class="sub">$343.74M</span></span></button>
         </div>
       </div>
-    </div>
+    </article>
 
+    <!-- ===== PROJECT 3: POPULATION DENSITY ===== -->
+    <article class="project" id="project-population">
+      <div class="project-eyebrow mono">Project 03 · ArcGIS Online · Interactive</div>
+      <h3 class="project-title">Population density for Central Indiana</h3>
+
+      <figure class="sheet hero-figure project-live">
+        <iframe
+          src="https://iu.maps.arcgis.com/apps/instant/interactivelegend/index.html?appid=46f362853b1f413392ad7b17eabb2273"
+          title="Interactive map of population density in Central Indiana"
+          loading="lazy"
+          allowfullscreen></iframe>
+        <figcaption class="plate mono">
+          <span><span class="id">Plate 3.0</span> · Population density, Central Indiana · Live map</span>
+          <a href="https://iu.maps.arcgis.com/apps/instant/interactivelegend/index.html?appid=46f362853b1f413392ad7b17eabb2273" target="_blank" rel="noopener">Open full screen</a>
+        </figcaption>
+      </figure>
+
+      <div class="project-fields">
+        <div class="field-label mono">Region</div>
+        <div class="field-value">Central Indiana.</div>
+
+        <div class="field-label mono">Measure</div>
+        <div class="field-value">Population density.</div>
+
+        <div class="field-label mono">Format</div>
+        <div class="field-value">Interactive web map published with the ArcGIS Instant Apps Interactive Legend template. Turn legend classes on and off to isolate density ranges and see where they fall.</div>
+
+        <div class="field-label mono">Software</div>
+        <div class="field-value">ArcGIS Online · ArcGIS Instant Apps</div>
+
+        <!-- Add a "Data sources" row here (for example the Census product and year) when ready -->
+
+        <div class="field-label mono">Purpose</div>
+        <div class="field-value">Shows where people live across Central Indiana, the population context that the hazard and public-health questions in the other projects depend on.</div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -869,35 +755,35 @@
 <section id="workflow" class="page">
   <div class="container">
     <div class="section-marker">
-      <span class="section-num">SECTION 04</span>
+      <span class="section-num mono">04</span>
       <span class="section-line"></span>
     </div>
-    <h2 class="section-title">Workflow &amp; methods</h2>
+    <h2 class="section-title">Workflow and methods</h2>
     <p class="section-intro">
       The general workflow behind the maps on this site, for visitors who want to understand the methodology before evaluating any single project.
     </p>
 
     <div class="workflow-grid">
       <div class="workflow-step">
-        <div class="workflow-step-num">01 / SOURCE</div>
+        <div class="workflow-step-num mono">01</div>
         <h3>Source data</h3>
         <p>All maps are built from publicly available or institutionally licensed datasets: FEMA Hazus and the National Risk Index, Census ACS and PUMS files, CDC datasets including BRFSS and WONDER, and state and local geospatial portals for parcel, hydrography, and boundary layers.</p>
       </div>
 
       <div class="workflow-step">
-        <div class="workflow-step-num">02 / PROCESS</div>
+        <div class="workflow-step-num mono">02</div>
         <h3>Processing</h3>
         <p>For the Hazus-based studies, the study area was defined at the county level and the analysis run with default building inventory and economic loss settings. Output layers were exported and brought into ArcGIS Pro for cartographic finishing. Where cross-scenario comparison was needed, the highest-magnitude scenario was symbolized first to fix consistent classification breakpoints across the series.</p>
       </div>
 
       <div class="workflow-step">
-        <div class="workflow-step-num">03 / CARTOGRAPHY</div>
+        <div class="workflow-step-num mono">03</div>
         <h3>Cartography</h3>
         <p>Maps are finalized in ArcGIS Pro (or QGIS where appropriate). Symbology choices favor accessible color schemes and clear hierarchy: one primary variable per map, supporting context kept light.</p>
       </div>
 
       <div class="workflow-step">
-        <div class="workflow-step-num">04 / REPRODUCIBILITY</div>
+        <div class="workflow-step-num mono">04</div>
         <h3>Reproducibility</h3>
         <p>Where possible, processing steps are scripted rather than clicked. Notebooks and scripts behind the maps are available on request.</p>
       </div>
@@ -909,67 +795,81 @@
 <section id="contact" class="page contact">
   <div class="container">
     <div class="section-marker">
-      <span class="section-num">SECTION 05</span>
+      <span class="section-num mono">05</span>
       <span class="section-line"></span>
     </div>
-    <h2 class="section-title">Let's talk <span class="italic">maps.</span></h2>
-    <p class="section-intro" style="color: rgba(255,255,255,0.7);">
+    <h2 class="section-title">Let's talk maps</h2>
+    <p class="section-intro">
       Open to geospatial collaborations, risk and hazard work, and conversations about data infrastructure for public-interest analysis.
     </p>
 
     <div class="contact-grid">
+      <a class="contact-item" href="mailto:ainapeter.o@gmail.com">
+        <div class="contact-item-label mono">Email</div>
+        <div class="contact-item-value">ainapeter.o@gmail.com</div>
+      </a>
+      <a class="contact-item" href="https://www.linkedin.com/in/peteraina/" target="_blank" rel="noopener">
+        <div class="contact-item-label mono">LinkedIn</div>
+        <div class="contact-item-value">linkedin.com/in/peteraina</div>
+      </a>
+      <a class="contact-item" href="https://github.com/peter-aina" target="_blank" rel="noopener">
+        <div class="contact-item-label mono">GitHub</div>
+        <div class="contact-item-value">github.com/peter-aina</div>
+      </a>
       <div class="contact-item">
-        <div class="contact-item-label">Email</div>
-        <div class="contact-item-value placeholder">ainapeter.o@gmail.com</div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-label">LinkedIn</div>
-        <div class="contact-item-value placeholder">https://www.linkedin.com/in/peteraina/</div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-label">GitHub</div>
-        <div class="contact-item-value placeholder">https://github.com/peter-aina</div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-item-label">Location</div>
-        <div class="contact-item-value placeholder">Indianapolis, Indiana</div>
+        <div class="contact-item-label mono">Location</div>
+        <div class="contact-item-value">Indianapolis, Indiana</div>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  © 2026 PETER AINA · GIS PORTFOLIO · ALL MAPS BY THE AUTHOR
+<footer class="mono">
+  © 2026 Peter Aina · All maps by the author
 </footer>
 
 <!-- ============ LIGHTBOX ============ -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Map viewer">
+  <button class="lightbox-close" type="button">Close</button>
   <img id="lightbox-img" src="" alt="">
   <div class="lightbox-caption" id="lightbox-caption"></div>
 </div>
 
 <script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCap = document.getElementById('lightbox-caption');
+  let lastFocus = null;
+
   function openLightbox(src, caption) {
-    const lb = document.getElementById('lightbox');
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox-caption').textContent = caption || '';
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = caption || '';
+    lbCap.textContent = caption || '';
     lb.classList.add('active');
     document.body.style.overflow = 'hidden';
+    lb.querySelector('.lightbox-close').focus();
   }
   function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('active');
+    lb.classList.remove('active');
     document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
   }
-  // Also enable clicking the hero maps to open lightbox
-  document.querySelectorAll('img.hero-map').forEach(img => {
-    img.style.cursor = 'zoom-in';
-    img.addEventListener('click', () => openLightbox(img.src, img.dataset.caption || img.alt));
+
+  document.querySelectorAll('[data-full]').forEach(el => {
+    el.addEventListener('click', () => openLightbox(el.dataset.full, el.dataset.caption));
   });
-  // Close on Escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
+  lb.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('active')) closeLightbox(); });
+
+  // Mobile menu
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
   });
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
 </script>
 
 </body>
