@@ -65,7 +65,7 @@ The maps share consistent classification breaks across return periods (set from 
 
 ### Population density for Central Indiana
 
-An interactive ArcGIS Online map (Instant Apps, Interactive Legend template) showing population density across Central Indiana. Legend classes can be turned on and off to isolate density ranges. It is embedded live on the site's landing page and in the Projects section.
+An interactive ArcGIS Online map (Instant Apps, Interactive Legend template) showing population density across Central Indiana. Legend classes can be turned on and off to isolate density ranges. It is embedded live on the site's landing page and in the Maps section.
 
 ---
 
@@ -74,10 +74,7 @@ An interactive ArcGIS Online map (Instant Apps, Interactive Legend template) sho
 ```
 gis-portfolio/
 ├── index.html              # The portfolio site itself
-├── 404.html                # "Page not found" page (GitHub Pages serves it automatically)
-├── favicon.ico             # Browser tab icon
 ├── images/                 # All map images and the profile photo
-│   ├── meta/               # Link-preview image (og-image.jpg) and app icons
 │   ├── web/                # Compressed WebP copies (800px and 2000px) used by the site
 │   ├── economy.jpg         # Hurricane Michael economic loss (hero)
 │   ├── Flood_SVI.jpg       # Hamilton County flood + SVI (hero)
@@ -92,15 +89,15 @@ gis-portfolio/
 └── README.md               # This file
 ```
 
-The site is a single static HTML file. There is no build step, no framework, and no JavaScript dependencies beyond a small script in the same file. The script runs the map viewer (select any map to see it full size, then use the arrow keys, the on-screen arrows or a swipe to move through that group), the mobile menu, and the nav highlight that marks the section you are reading.
+The site is a single static HTML file. There is no build step, no framework, and no JavaScript dependencies beyond a small lightbox script that lives in the same file. The lightbox lets visitors click any thumbnail to view it at full resolution.
 
-The map images are exported from ArcGIS Pro at 300 DPI as full-resolution JPEGs. The site never loads those originals: it uses the WebP copies in `images/web/`, 800 px wide for thumbnails and 2000 px for the full-size view, which keeps pages fast while preserving the legibility of small symbology elements.
+The map images are exported from ArcGIS Pro at 300 DPI and saved as JPEGs at quality 85, which keeps each file under about 500 KB while preserving the legibility of small symbology elements.
 
 ---
 
 ## About me
 
-I hold an M.S. in Applied Data Science from Indiana University Indianapolis (May 2026) and work on data and GIS at The Polis Center at the IU Indianapolis Luddy School. My work sits at the intersection of geospatial analysis and data engineering. Before graduate school I spent several years in fintech analytics, including fraud and risk work at Kraken and Wise Payments, which shaped how I think about defensibility and reproducibility in any analytical pipeline.
+I am a graduate student in Applied Data Science at Indiana University (M.S. expected May 2026) and a Data and Geospatial Engineering at The POLIS Center at the IU Indianapolis Luddy School. My work sits at the intersection of geospatial analysis, and data engineering. Before graduate school I spent several years in fintech analytics, including fraud and risk work at Kraken and Wise Payments, which shaped how I think about defensibility and reproducibility in any analytical pipeline.
 
 I am interested in geospatial collaborations, hazard and resilience work, and conversations about data infrastructure for public-interest analysis.
 
